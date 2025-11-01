@@ -1,2 +1,11 @@
 .env
-
+*.pkl
+*.pt
+*.bin
+*.h5
+*.index
+*.ckpt
+ultra_compressed_208k_p6/
+checkpoints/
+data/
+__pycache__/
