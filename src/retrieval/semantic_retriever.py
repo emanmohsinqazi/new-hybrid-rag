@@ -79,10 +79,14 @@ class SemanticRetriever:
         metadata_path = Path(metadata_path)
         
         if mode == 'ultra':
-            # Ultra: compressed with BZ2
-            with bz2.open(metadata_path, 'rb') as f:
-                data = pickle.load(f)
-            
+            try:
+                # Ultra: compressed with BZ2
+                with bz2.open(metadata_path, 'rb') as f:
+                    data = pickle.load(f)
+            except Exception as e:
+                with open(metadata_path, 'rb') as f:
+                    data = pickle.load(f)
+
             self.docs = data['d']  # Documents
             self.title_dict = data.get('td', [])
             self.url_dict = data.get('ud', [])

@@ -20,9 +20,9 @@ STANDARD_INDEX = DATA_DIR / "wikipedia.index"
 STANDARD_METADATA = DATA_DIR / "wikipedia.pkl"
 
 # Ultra-compressed mode (50% smaller, 1.1 GB)
-ULTRA_DIR = Path("/Users/omarashraf/Downloads/hybrid-rag/ultra_compressed_208k_p6")
+ULTRA_DIR = Path("/Users/emanqazi/Downloads/hybrid-rag-real/ultra_compressed_208k_p6")
 ULTRA_INDEX = ULTRA_DIR / "wikipedia_ultra.index"
-ULTRA_METADATA = ULTRA_DIR / "metadata_ultra_enhanced.pkl"
+ULTRA_METADATA = ULTRA_DIR / "metadata_ultra_compressed.pkl"
 ULTRA_PCA = ULTRA_DIR / "pca_192.pkl"
 
 # ============================================================================

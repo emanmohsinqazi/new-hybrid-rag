@@ -6,7 +6,7 @@ class OllamaGenerator:
     
     def __init__(
         self, 
-        model: str = "qwen2.5:0.5b",
+        model: str = "qwen2.5:1.5b",
         base_url: str = "http://localhost:11434"
     ):
 
@@ -49,6 +49,7 @@ class OllamaGenerator:
         prompt = self._build_prompt(query, context)
         
         try:
+            print(self.api_url,self.model)
             response = requests.post(
                 self.api_url,
                 json={
@@ -125,7 +126,8 @@ class OllamaGenerator:
         return "\n\n---\n\n".join(context_parts)
     
     def _build_prompt(self, query: str, context: str) -> str:
-        return f"""You are a helpful Wikipedia assistant. Answer the question using only the provided sources.
+        return f"""You are a helpful Wikipedia assistant. Answer the question using only the provided sources. If the provided sources
+        do not have an answer, say so.
 
 Sources:
 {context}
@@ -174,7 +176,7 @@ Answer:"""
 _OLLAMA_GENERATOR = None
 
 def get_ollama_generator(
-    model: str = "qwen2.5:0.5b",
+    model: str = "qwen2.5:1.5b",
     base_url: str = "http://localhost:11434"
 ) -> OllamaGenerator:
 

@@ -85,7 +85,7 @@ async def startup():
     
     print("\n5️⃣  Loading Ollama answer generator...")
     try:
-        _OLLAMA_GENERATOR = get_ollama_generator(model="qwen2.5:0.5b")
+        _OLLAMA_GENERATOR = get_ollama_generator(model="qwen2.5:1.5b")
     except Exception as e:
         print(f"   ⚠️  Ollama generator not available: {e}")
         _OLLAMA_GENERATOR = None
@@ -372,7 +372,7 @@ async def query_ollama(request: QueryRequest):
                 'use_lexical': request.use_lexical,
                 'reasoning': result['reasoning'],
                 'generator': 'ollama',
-                'model': 'qwen2.5:0.5b'
+                'model': 'qwen2.5:1.5b'
             }
         )
         
