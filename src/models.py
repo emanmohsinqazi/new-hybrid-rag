@@ -26,6 +26,22 @@ class QueryRequest(BaseModel):
         False, 
         description="Add BM25 boost for keyword-heavy queries (slower but better for specific terms)"
     )
+    use_fanout: Optional[bool] = Field(
+        False,
+        description="Use fan-out queries for multi-perspective retrieval (slower but better for complex queries)"
+    )
+    num_fanouts: Optional[int] = Field(
+        5,
+        ge=3,
+        le=10,
+        description="Number of fan-out queries to generate (only if use_fanout=True)"
+    )
+    consensus_threshold: Optional[int] = Field(
+        3,
+        ge=2,
+        le=8,
+        description="Min fan-outs for article to be consensus (only if use_fanout=True)"
+    )
 
 
 # ============================================================================
@@ -37,6 +53,8 @@ class Source(BaseModel):
     title: str
     url: str
     score: float
+    is_consensus: Optional[bool] = None
+    fanout_appearances: Optional[int] = None
 
 
 class RetrievedDocument(BaseModel):
@@ -48,6 +66,8 @@ class RetrievedDocument(BaseModel):
     url: str
     score: float
     relevance: Optional[str] = None  # "high", "medium", "low"
+    is_consensus: Optional[bool] = None
+    fanout_appearances: Optional[int] = None
 
 
 class QueryResponse(BaseModel):

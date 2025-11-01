@@ -57,6 +57,23 @@ LEXICAL_TOP_K = 20     # How many BM25 results to consider
 ULTRA_NPROBE = 20  # Higher = better quality, slower (10-50)
 
 # ============================================================================
+# FANOUT SETTINGS
+# ============================================================================
+
+# Fan-out query generation
+DEFAULT_NUM_FANOUTS = 5  # Number of fan-out queries to generate
+MIN_FANOUTS = 3
+MAX_FANOUTS = 10
+
+# Consensus detection
+DEFAULT_CONSENSUS_THRESHOLD = 3  # Min fan-outs for article to be "consensus"
+MIN_CONSENSUS = 2
+MAX_CONSENSUS = 8
+
+# Retrieval per fan-out
+PER_FANOUT_K = 10  # Articles to retrieve per fan-out query
+
+# ============================================================================
 # EVALUATION SETTINGS
 # ============================================================================
 
@@ -127,6 +144,19 @@ def get_generation_config() -> dict:
         'api_key': OPENAI_API_KEY,
         'temperature': TEMPERATURE,
         'max_tokens': MAX_TOKENS
+    }
+
+
+def get_fanout_config() -> dict:
+    """Get fan-out specific configuration."""
+    return {
+        'num_fanouts': DEFAULT_NUM_FANOUTS,
+        'consensus_threshold': DEFAULT_CONSENSUS_THRESHOLD,
+        'per_fanout_k': PER_FANOUT_K,
+        'min_fanouts': MIN_FANOUTS,
+        'max_fanouts': MAX_FANOUTS,
+        'min_consensus': MIN_CONSENSUS,
+        'max_consensus': MAX_CONSENSUS
     }
 
 
